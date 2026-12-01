@@ -237,6 +237,10 @@
       padding-top: 28px;
     }
     .paddle-note a { color: var(--ink-muted); }
+    .paddle-note p + p { margin-top: 10px; }
+    .paddle-note strong { color: var(--ink); font-weight: 600; }
+    .buying-h2 { font-family: var(--display); font-size: 1.05rem; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+    .footer-business { width: 100%; font-size: .8rem; color: var(--ink-muted); }
 
     /* ─── FOOTER ─── */
     footer {
@@ -300,6 +304,12 @@
     <div class="items-grid" id="items-grid"></div>
   </div>
 
+  <noscript>
+    <div class="state-wrap"><div class="state-error"><p>The product list needs JavaScript to load. Write to
+      <a href="mailto:clea@mythograph.co">clea@mythograph.co</a> and I'll send you what's available.</p></div></div>
+    <style>#state-loading{display:none}</style>
+  </noscript>
+
   <!-- LOADING SKELETON -->
   <div id="state-loading" class="state-wrap">
     <div class="skeleton-row">
@@ -316,13 +326,21 @@
     </div>
   </div>
 
-  <!-- PADDLE NOTE -->
-  <div class="paddle-note" id="paddle-note" style="display:none">
-    Payments are handled by <a href="https://paddle.com" target="_blank" rel="noopener">Paddle.com</a>,
-    who is the Merchant of Record for all orders.
-    Full refund within 14 days of buying, for any reason — reply to your receipt or write to
-    <a href="mailto:clea@mythograph.co">clea@mythograph.co</a>.
-  </div>
+  <!-- BUYING HERE — always visible (Paddle website review) -->
+  <section class="paddle-note" id="paddle-note" aria-labelledby="buying-heading">
+    <h2 id="buying-heading" class="buying-h2">Buying here</h2>
+    <p>This store is run by <strong>Mythograph</strong>, the business of Cléa Hernández.
+    Orders are processed by <a href="https://paddle.com" target="_blank" rel="noopener">Paddle.com</a>,
+    our Merchant of Record, who handles payment, sales tax and receipts. Prices are shown with each product;
+    tax is added at checkout where it applies.</p>
+    <p><strong>Refunds:</strong> a full refund within 14 days of buying, for any reason. Reply to your receipt or write to
+    <a href="mailto:clea@mythograph.co">clea@mythograph.co</a>.</p>
+    <p>
+      <a href="https://app.mythograph.co/legal/terms" target="_blank" rel="noopener">Terms of service</a> ·
+      <a href="https://app.mythograph.co/legal/refunds" target="_blank" rel="noopener">Refund policy</a> ·
+      <a href="https://app.mythograph.co/legal/privacy" target="_blank" rel="noopener">Privacy policy</a>
+    </p>
+  </section>
 
   <!-- FOOTER -->
   <footer>
@@ -335,6 +353,7 @@
         <a href="about.html">About</a>
         <a href="work-with-me.html">Work With Me</a>
       </div>
+      <div class="footer-business">© 2026 Mythograph, the business of Cléa Hernández. All rights reserved.</div>
       <div class="footer-legal">
         <a href="https://app.mythograph.co/legal/terms" target="_blank" rel="noopener">Terms</a>
         <a href="https://app.mythograph.co/legal/privacy" target="_blank" rel="noopener">Privacy</a>
@@ -446,7 +465,6 @@
             }
           });
         });
-        document.getElementById('paddle-note').style.display = '';
       }
 
       document.getElementById('store-root').style.display = '';
