@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coaches I Trust · Cléa Hernández</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,600;1,9..144,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="canonical" href="https://cleahernandez.com/trusted-coaches.html" />
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="Coaches and practitioners Cléa Hernández knows and trusts." />
+
+  <style>
+    /* ─── TOKENS ─── */
+    :root {
+      --ink:         #1A1410;
+      --ink-muted:   #7A6D5E;
+      --terra:       #C05A3C;
+      --terra-pale:  rgba(192,90,60,0.07);
+      --indigo:      #3A4F99;
+      --indigo-pale: rgba(58,79,153,0.07);
+      --mist:        #F2ECE4;
+      --white:       #FAFAF7;
+      --display:     'Fraunces', Georgia, serif;
+      --body:        'DM Sans', system-ui, -apple-system, sans-serif;
+      --max:         860px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--white);
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── NAV ─── */
+    .nav-wrap { position: sticky; top: 0; z-index: 100; background: var(--white); border-bottom: 1px solid rgba(0,0,0,.07); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .nav-logo { font-family: var(--display); font-weight: 700; font-size: 1.1rem; letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a { font-size: .9rem; font-weight: 500; text-decoration: none; color: var(--ink-muted); opacity: .8; transition: opacity .15s; }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; color: var(--ink); }
+    .nav-links .nav-cta {
+      background: var(--terra); color: #fff !important; opacity: 1 !important;
+      padding: 8px 18px; border-radius: 6px; font-size: .875rem; font-weight: 600;
+      transition: background .15s;
+    }
+    .nav-links .nav-cta:hover { background: #a84d33; }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; border: none; background: none; }
+    .nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: all .2s; }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-nav { display: none; flex-direction: column; gap: 0; background: var(--white); border-bottom: 1px solid rgba(0,0,0,.07); }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { display: block; padding: 14px 24px; font-size: 1rem; font-weight: 500; text-decoration: none; color: var(--ink); border-bottom: 1px solid rgba(0,0,0,.05); }
+    .mobile-cta { background: var(--terra); color: #fff !important; text-align: center; border-radius: 0; }
+    @media (max-width: 680px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .nav-links .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 72px 24px 56px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 16px;
+    }
+    .hero-h1 {
+      font-family: var(--display);
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .hero-lead {
+      font-size: 1.1rem;
+      color: var(--ink-muted);
+      max-width: 560px;
+      line-height: 1.65;
+    }
+
+    /* ─── GRID ─── */
+    .items-wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px 96px;
+    }
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 28px;
+    }
+    @media (max-width: 520px) {
+      .items-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── ITEM CARD ─── */
+    .item-card {
+      background: var(--mist);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .item-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .item-title {
+      font-family: var(--display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .item-price {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .item-blurb {
+      font-size: .95rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+    .item-body {
+      font-size: .9rem;
+      color: var(--ink);
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+    .item-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-size: .9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .15s, opacity .15s;
+      border: none;
+      text-align: center;
+      align-self: flex-start;
+    }
+    .item-btn--terra  { background: var(--terra); color: #fff; }
+    .item-btn--terra:hover { background: #a84d33; }
+    .item-btn--indigo { background: var(--indigo); color: #fff; }
+    .item-btn--indigo:hover { background: #2f4080; }
+
+    /* ─── STATES ─── */
+    .state-wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 56px 24px 96px;
+    }
+    .state-loading {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .skeleton {
+      background: linear-gradient(90deg, var(--mist) 25%, #e8e0d4 50%, var(--mist) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 16px;
+      height: 220px;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .skeleton-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 28px; }
+    @media (max-width: 520px) { .skeleton-row { grid-template-columns: 1fr; } }
+
+    .state-error {
+      background: var(--terra-pale);
+      border: 1px solid rgba(192,90,60,.2);
+      border-radius: 12px;
+      padding: 28px 32px;
+      max-width: 560px;
+    }
+    .state-error p { font-size: .95rem; color: var(--ink); }
+    .state-error a { color: var(--terra); text-decoration: underline; }
+
+    .state-empty {
+      padding: 20px 0;
+    }
+    .state-empty p { font-size: 1rem; color: var(--ink-muted); }
+
+    /* ─── COMING SOON BADGE ─── */
+    .item-coming-soon {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      background: rgba(0,0,0,.05);
+      border: 1px dashed rgba(0,0,0,.15);
+      letter-spacing: .04em;
+      align-self: flex-start;
+    }
+
+    /* ─── PADDLE NOTE ─── */
+    .paddle-note {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px 72px;
+      font-size: .85rem;
+      color: var(--ink-muted);
+      border-top: 1px solid rgba(0,0,0,.07);
+      padding-top: 28px;
+    }
+    .paddle-note a { color: var(--ink-muted); }
+    .paddle-note p + p { margin-top: 10px; }
+    .paddle-note strong { color: var(--ink); font-weight: 600; }
+    .buying-h2 { font-family: var(--display); font-size: 1.05rem; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+    .footer-business { width: 100%; font-size: .8rem; color: var(--ink-muted); }
+
+    .coach-card { background: var(--mist); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 10px; }
+    .coach-name { font-family: var(--display); font-size: 1.3rem; font-weight: 600; line-height: 1.25; }
+    .coach-practice { font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--indigo); }
+    .coach-for { font-size: .95rem; color: var(--ink-muted); line-height: 1.6; }
+    .coach-link { font-size: .9rem; font-weight: 600; color: var(--terra); text-decoration: none; align-self: flex-start; margin-top: 4px; }
+    .coach-link:hover { text-decoration: underline; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--mist);
+      border-top: 1px solid rgba(0,0,0,.07);
+      padding: 48px 24px;
+    }
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .footer-name { font-family: var(--display); font-weight: 600; font-size: 1rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: .85rem; color: var(--ink-muted); }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { color: var(--ink); }
+    .footer-legal { display: flex; flex-wrap: wrap; gap: 16px; font-size: .8rem; color: var(--ink-muted); margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(0,0,0,.07); }
+    .footer-legal a { text-decoration: none; }
+    .footer-legal a:hover { color: var(--ink); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" class="nav-logo">Cléa Hernández</a>
+      <div class="nav-links">
+        <a href="jungian-coaching.html">Jungian Coaching</a>
+        <a href="resources.html">Resources</a>
+        <a href="store.html">Store</a>
+        <a href="about.html">About</a>
+        <a href="work-with-me.html" class="nav-cta">Work With Me</a>
+      </div>
+      <button class="nav-hamburger" aria-label="Menu" aria-expanded="false" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-nav" id="mobile-nav" role="navigation">
+      <a href="jungian-coaching.html">Jungian Coaching</a>
+      <a href="resources.html">Resources</a>
+      <a href="store.html">Store</a>
+      <a href="about.html">About</a>
+      <a href="work-with-me.html" class="mobile-cta">Work With Me</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="eyebrow">Kindred practitioners</span>
+    <h1 class="hero-h1">Coaches I trust</h1>
+    <p class="hero-lead">Story Loom is one thread in a larger weave. Sometimes what you need next belongs with someone else: a therapist, a somatic practitioner, a business mentor. These are people whose work I know well and would send a friend to.</p>
+  </section>
+
+  <div class="items-wrap">
+    <div class="items-grid" id="coaches">
+      <p class="state-empty" style="color:var(--ink-muted)">I'm gathering this circle slowly. Names appear here once each person has said yes.</p>
+
+      <!-- TO ADD A COACH: delete the line above (once the first one is in), then copy this card and fill it in.
+      <div class="coach-card">
+        <span class="coach-practice">Somatic coaching</span>
+        <span class="coach-name">Their name</span>
+        <p class="coach-for">One or two sentences: who they're for, and when I'd send someone their way.</p>
+        <a class="coach-link" href="https://their-site.com" target="_blank" rel="noopener">Visit their site →</a>
+      </div>
+      -->
+    </div>
+  </div>
+
+  <div class="paddle-note">
+    No one pays to be on this list. If you'd like to talk about whether someone here fits what you're carrying, write to
+    <a href="mailto:clea@mythograph.co">clea@mythograph.co</a>.
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-name">Cléa Hernández</div>
+      <div class="footer-links">
+        <a href="jungian-coaching.html">Jungian Coaching</a>
+        <a href="resources.html">Resources</a>
+        <a href="store.html">Store</a>
+        <a href="about.html">About</a>
+        <a href="work-with-me.html">Work With Me</a>
+      </div>
+      <div class="footer-business">© 2026 Mythograph, the business of Cléa Hernández. All rights reserved.</div>
+      <div class="footer-legal">
+        <a href="https://app.mythograph.co/legal/terms" target="_blank" rel="noopener">Terms</a>
+        <a href="https://app.mythograph.co/legal/privacy" target="_blank" rel="noopener">Privacy</a>
+        <a href="https://app.mythograph.co/legal/refunds" target="_blank" rel="noopener">Refunds</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+    hamburger.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+    });
+  </script>
+</body>
+</html>
