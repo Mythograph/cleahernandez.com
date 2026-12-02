@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy · Cléa Hernández</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,600;1,9..144,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="canonical" href="https://cleahernandez.com/privacy" />
+
+  <style>
+    :root {
+      --ink:         #1A1410;
+      --ink-muted:   #7A6D5E;
+      --terra:       #C05A3C;
+      --indigo:      #3A4F99;
+      --mist:        #F2ECE4;
+      --white:       #FAFAF7;
+      --display:     'Fraunces', Georgia, serif;
+      --body:        'DM Sans', system-ui, -apple-system, sans-serif;
+      --max:         700px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink);
+      background: var(--white);
+    }
+    a { color: var(--indigo); text-decoration: underline; }
+
+    .nav-wrap { position: sticky; top: 0; z-index: 100; background: var(--white); border-bottom: 1px solid rgba(0,0,0,.07); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; max-width: 860px; margin: 0 auto; padding: 0 24px; }
+    .nav-logo { font-family: var(--display); font-weight: 700; font-size: 1.1rem; letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a { font-size: .9rem; font-weight: 500; text-decoration: none; color: var(--ink-muted); opacity: .8; transition: opacity .15s; }
+    .nav-links a:hover { opacity: 1; color: var(--ink); }
+
+    .content {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 64px 24px 96px;
+    }
+    .eyebrow {
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--terra);
+      display: block;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--ink-muted);
+      font-size: 1rem;
+      margin-bottom: 48px;
+    }
+    h2 {
+      font-family: var(--display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 40px 0 12px;
+    }
+    p { margin-bottom: 16px; }
+    p:last-child { margin-bottom: 0; }
+
+    footer {
+      border-top: 1px solid rgba(0,0,0,.08);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: .85rem;
+      color: var(--ink-muted);
+    }
+    footer a { color: var(--ink-muted); }
+  </style>
+</head>
+<body>
+
+<div class="nav-wrap">
+  <nav class="nav">
+    <a class="nav-logo" href="/">Cléa Hernández</a>
+    <div class="nav-links">
+      <a href="/store.html">Store</a>
+      <a href="/work-with-me.html">Work with me</a>
+    </div>
+  </nav>
+</div>
+
+<main class="content">
+  <span class="eyebrow">Legal</span>
+  <h1>Privacy notice</h1>
+  <p class="subtitle">What this site keeps, who can see it, and what you can do about it. In plain words.<br>Last updated December 2026.</p>
+
+  <h2>Who we are</h2>
+  <p>This site is run by Mythograph LLC, a brand and narrative studio run by Cléa Hernandez, 606 E. 58th St., Savannah, GA 31405. When this notice says "we", it means Mythograph. Write to <a href="mailto:clea@mythograph.co">clea@mythograph.co</a> with any questions.</p>
+
+  <h2>What we keep</h2>
+  <p>When you buy something: your name and email address, so we can send you what you purchased. Payment details are handled entirely by Paddle (our payment processor) — we never see your card number.</p>
+  <p>For the Journey Narrative: your birth date, birth time and birthplace, to calculate your Human Design chart. This information is used only to generate your reading.</p>
+  <p>If you sign up for our email list: your email address and any preferences you set.</p>
+  <p>We don't use advertising tools, and we don't sell or share anything about you.</p>
+
+  <h2>Who can see it</h2>
+  <p>Your purchase and reading are yours. Cléa can reach the database when something needs fixing. Payment data lives with Paddle.</p>
+
+  <h2>The services that help us</h2>
+  <p>Paddle processes payments and acts as the merchant of record for all purchases. Netlify hosts the Journey reading app. Resend sends confirmation and delivery emails. Kit manages our email list (only if you opt in). Some of these services are in the United States, so your information may be stored or processed there.</p>
+
+  <h2>Emails</h2>
+  <p>When you buy something, we email you a link to your purchase. For the Journey Narrative, we send a second email when your reading is ready. If you opt in at checkout, we may also send occasional updates about new work — never more than a few times a month, and always with an unsubscribe link.</p>
+
+  <h2>Cookies</h2>
+  <p>This site uses no tracking or advertising cookies. Paddle may set a cookie during checkout for fraud prevention.</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask to see what we hold about you, to correct it, or to have it deleted. Write to <a href="mailto:clea@mythograph.co">clea@mythograph.co</a>. We'll respond within 14 days. If you're in the EU or UK, you can also complain to your data protection authority.</p>
+
+  <h2>Changes</h2>
+  <p>If we change this notice in a way that matters, we'll update the date at the top. For significant changes we'll let existing customers know by email.</p>
+</main>
+
+<footer>
+  <p>© 2026 Mythograph LLC · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></p>
+</footer>
+
+</body>
+</html>
