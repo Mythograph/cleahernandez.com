@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,600;1,9..144,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet" />
   <link rel="canonical" href="https://cleahernandez.com/store.html" />
-  <meta name="description" content="Digital products from Cléa Hernández — readings, storytelling tools, and courses." />
+  <meta name="description" content="Digital products from Cléa Hernández — a narrative operating system, creative storytelling tools, and a Human Design reading." />
 
   <style>
     /* ─── TOKENS ─── */
@@ -18,9 +18,10 @@
       --terra:       #C05A3C;
       --terra-pale:  rgba(192,90,60,0.07);
       --indigo:      #3A4F99;
-      --indigo-pale: rgba(58,79,153,0.07);
       --mist:        #F2ECE4;
       --white:       #FAFAF7;
+      --gold:        #C8A24A;
+      --night:       #0D0F1A;
       --display:     'Fraunces', Georgia, serif;
       --body:        'DM Sans', system-ui, -apple-system, sans-serif;
       --max:         860px;
@@ -65,7 +66,7 @@
       .nav-hamburger { display: flex; }
     }
 
-    /* ─── HERO ─── */
+    /* ─── PAGE HERO ─── */
     .hero {
       max-width: var(--max);
       margin: 0 auto;
@@ -96,95 +97,172 @@
       line-height: 1.65;
     }
 
-    /* ─── SECTIONS ─── */
+    /* ─── WRAPPER ─── */
     .items-wrap {
       max-width: var(--max);
       margin: 0 auto;
       padding: 0 24px 96px;
     }
 
-    /* Story Loom featured section */
-    .sl-section {
-      margin-bottom: 72px;
-    }
-    .sl-hero {
-      background: var(--ink);
-      border-radius: 20px;
-      padding: 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .sl-hero .item-title { color: #fff; font-size: 1.5rem; }
-    .sl-hero .item-price { color: rgba(255,255,255,.7); font-size: 1rem; }
-    .sl-hero .item-blurb { color: rgba(255,255,255,.65); }
-    .sl-hero .item-body  { color: rgba(255,255,255,.85); }
-    .sl-secondary {
-      background: var(--mist);
-      border-radius: 16px;
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    /* ─── PRODUCT SECTIONS ─── */
+    .product-section { margin-bottom: 72px; }
+    .product-section + .product-section {
+      border-top: 1px solid rgba(0,0,0,.08);
+      padding-top: 64px;
     }
 
-    /* Creative tools section */
-    .ct-section { }
-    .ct-section-head {
-      margin-bottom: 24px;
+    /* Two-column layout */
+    .product-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
     }
-    .ct-eyebrow {
+    @media (max-width: 640px) {
+      .product-layout { grid-template-columns: 1fr; gap: 28px; }
+    }
+
+    /* ─── STORY LOOM: HERO CARD (dark) ─── */
+    .sl-hero-card {
+      background: var(--ink);
+      border-radius: 20px;
+      padding: 48px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 640px) { .sl-hero-card { padding: 28px 20px; } }
+
+    /* ─── STORY LOOM: PLAIN CARD (mist) ─── */
+    .sl-plain-card {
+      background: var(--mist);
+      border-radius: 16px;
+      padding: 36px 40px;
+    }
+    @media (max-width: 640px) { .sl-plain-card { padding: 24px; } }
+
+    /* ─── PRODUCT COPY ELEMENTS ─── */
+    .product-eyebrow {
       display: inline-block;
-      font-size: .8rem;
+      font-size: .78rem;
       font-weight: 600;
       letter-spacing: .1em;
       text-transform: uppercase;
-      color: var(--ink-muted);
+      color: var(--terra);
+      margin-bottom: 14px;
+    }
+    .product-eyebrow--muted { color: var(--ink-muted); }
+    .sl-hero-card .product-eyebrow { color: rgba(255,255,255,.45); }
+    .cp-section .product-eyebrow { color: var(--gold); }
+
+    .product-h2 {
+      font-family: var(--display);
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .sl-hero-card .product-h2,
+    .cp-section .product-h2 { color: #fff; }
+
+    .product-h3 {
+      font-family: var(--display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
       margin-bottom: 10px;
     }
-    .ct-section-head h2 {
-      font-family: var(--display);
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-    .ct-section-head p {
-      font-size: .95rem;
-      color: var(--ink-muted);
-      max-width: 520px;
-    }
-    .ct-playground-img {
-      width: 100%;
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 24px;
-      box-shadow: 0 4px 24px rgba(0,0,0,.12);
-    }
-    .ct-playground-img img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 16px;
-    }
-    .ct-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 20px;
-    }
-    @media (max-width: 520px) {
-      .ct-grid { grid-template-columns: 1fr; }
-    }
 
-    /* ─── ITEM CARD (shared) ─── */
-    .item-card {
-      background: var(--mist);
-      border-radius: 16px;
-      padding: 32px;
+    .product-lead {
+      font-size: 1rem;
+      line-height: 1.72;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+    .sl-hero-card .product-lead { color: rgba(255,255,255,.75); }
+    .cp-section .product-lead { color: rgba(255,255,255,.65); }
+
+    .product-body {
+      font-size: .95rem;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+    .sl-hero-card .product-body { color: rgba(255,255,255,.6); }
+
+    .product-action { margin-top: 4px; }
+
+    .product-price {
+      display: block;
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      min-height: 1.4em;
+    }
+    .sl-hero-card .product-price { color: rgba(255,255,255,.5); }
+
+    /* ─── SCREENSHOTS ─── */
+    .product-shots {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
+    }
+    .product-shot {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.18);
+      display: block;
+    }
+    .sl-hero-card .product-shot {
+      box-shadow: 0 6px 32px rgba(0,0,0,.45);
+    }
+
+    /* ─── CREATIVE PLAYGROUND SECTION ─── */
+    .cp-section {
+      background: var(--night);
+      border-radius: 20px;
+      padding: 48px;
+    }
+    @media (max-width: 640px) { .cp-section { padding: 28px 20px; } }
+
+    .cp-intro { margin-bottom: 32px; max-width: 580px; }
+
+    .cp-screenshot {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 32px rgba(0,0,0,.5);
+      margin-bottom: 32px;
+    }
+    .cp-screenshot img { width: 100%; height: auto; display: block; }
+
+    .cp-tools-label {
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+      margin-bottom: 16px;
+    }
+    .cp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 520px) { .cp-grid { grid-template-columns: 1fr; } }
+
+    /* ─── ITEM CARD (used in cp-grid) ─── */
+    .item-card {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
     .item-top {
       display: flex;
@@ -195,32 +273,34 @@
     }
     .item-title {
       font-family: var(--display);
-      font-size: 1.3rem;
+      font-size: 1.15rem;
       font-weight: 600;
       line-height: 1.25;
-      color: var(--ink);
+      color: #fff;
     }
     .item-price {
-      font-size: 1rem;
+      font-size: .95rem;
       font-weight: 600;
-      color: var(--ink-muted);
+      color: rgba(255,255,255,.5);
       white-space: nowrap;
       flex-shrink: 0;
     }
     .item-blurb {
-      font-size: .95rem;
-      color: var(--ink-muted);
+      font-size: .9rem;
+      color: rgba(255,255,255,.6);
       line-height: 1.6;
     }
     .item-body {
-      font-size: .9rem;
-      color: var(--ink);
-      line-height: 1.7;
+      font-size: .88rem;
+      color: rgba(255,255,255,.5);
+      line-height: 1.65;
       white-space: pre-line;
     }
+
+    /* ─── BUTTONS ─── */
     .item-btn {
       display: inline-block;
-      margin-top: 8px;
+      margin-top: 6px;
       padding: 11px 22px;
       border-radius: 8px;
       font-size: .9rem;
@@ -231,43 +311,38 @@
       border: none;
       text-align: center;
       align-self: flex-start;
+      font-family: var(--body);
     }
     .item-btn--terra  { background: var(--terra); color: #fff; }
     .item-btn--terra:hover { background: #a84d33; }
     .item-btn--indigo { background: var(--indigo); color: #fff; }
     .item-btn--indigo:hover { background: #2f4080; }
     .item-btn--white  { background: #fff; color: var(--ink); }
-    .item-btn--white:hover { background: rgba(255,255,255,.85); }
+    .item-btn--white:hover { background: rgba(255,255,255,.88); }
     .item-btn--quiet  { background: transparent; color: var(--indigo); border: 1px solid var(--indigo); }
     .item-btn--quiet:hover { background: var(--indigo); color: #fff; }
     .item-btn--quiet-white { background: transparent; color: rgba(255,255,255,.8); border: 1px solid rgba(255,255,255,.4); }
-    .item-btn--quiet-white:hover { background: rgba(255,255,255,.15); color: #fff; }
+    .item-btn--quiet-white:hover { background: rgba(255,255,255,.12); color: #fff; }
 
-    /* ─── STATES ─── */
-    .state-wrap {
+    .item-coming-soon {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: .85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.4);
+      border: 1px dashed rgba(255,255,255,.2);
+      letter-spacing: .04em;
+    }
+
+    /* ─── ERROR STATE ─── */
+    .state-error-wrap {
       max-width: var(--max);
       margin: 0 auto;
       padding: 56px 24px 96px;
+      display: none;
     }
-    .state-loading {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    .skeleton {
-      background: linear-gradient(90deg, var(--mist) 25%, #e8e0d4 50%, var(--mist) 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.5s infinite;
-      border-radius: 16px;
-      height: 220px;
-    }
-    @keyframes shimmer {
-      0%   { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-    .skeleton-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 28px; }
-    @media (max-width: 520px) { .skeleton-row { grid-template-columns: 1fr; } }
-
     .state-error {
       background: var(--terra-pale);
       border: 1px solid rgba(192,90,60,.2);
@@ -278,41 +353,19 @@
     .state-error p { font-size: .95rem; color: var(--ink); }
     .state-error a { color: var(--terra); text-decoration: underline; }
 
-    .state-empty {
-      padding: 20px 0;
-    }
-    .state-empty p { font-size: 1rem; color: var(--ink-muted); }
-
-    /* ─── COMING SOON BADGE ─── */
-    .item-coming-soon {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: .85rem;
-      font-weight: 500;
-      color: var(--ink-muted);
-      background: rgba(0,0,0,.05);
-      border: 1px dashed rgba(0,0,0,.15);
-      letter-spacing: .04em;
-      align-self: flex-start;
-    }
-
     /* ─── PADDLE NOTE ─── */
     .paddle-note {
       max-width: var(--max);
       margin: 0 auto;
-      padding: 0 24px 72px;
+      padding: 28px 24px 72px;
       font-size: .85rem;
       color: var(--ink-muted);
       border-top: 1px solid rgba(0,0,0,.07);
-      padding-top: 28px;
     }
     .paddle-note a { color: var(--ink-muted); }
     .paddle-note p + p { margin-top: 10px; }
     .paddle-note strong { color: var(--ink); font-weight: 600; }
     .buying-h2 { font-family: var(--display); font-size: 1.05rem; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
-    .footer-business { width: 100%; font-size: .8rem; color: var(--ink-muted); }
 
     /* ─── FOOTER ─── */
     footer {
@@ -333,7 +386,7 @@
     .footer-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: .85rem; color: var(--ink-muted); }
     .footer-links a { text-decoration: none; }
     .footer-links a:hover { color: var(--ink); }
-    .footer-legal { display: flex; flex-wrap: wrap; gap: 16px; font-size: .8rem; color: var(--ink-muted); margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(0,0,0,.07); }
+    .footer-legal { display: flex; flex-wrap: wrap; gap: 16px; font-size: .8rem; color: var(--ink-muted); margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(0,0,0,.07); width: 100%; }
     .footer-legal a { text-decoration: none; }
     .footer-legal a:hover { color: var(--ink); }
   </style>
@@ -364,58 +417,106 @@
     </div>
   </div>
 
-  <!-- HERO -->
+  <!-- PAGE HERO -->
   <section class="hero">
-    <span class="eyebrow" id="page-eyebrow">Digital products</span>
-    <h1 class="hero-h1" id="page-heading">What's available</h1>
-    <p class="hero-lead" id="page-intro">Readings, tools and courses for people doing inner and narrative work.</p>
+    <span class="eyebrow">Products</span>
+    <h1 class="hero-h1">What's available</h1>
+    <p class="hero-lead">Digital work from Cléa Hernández — a narrative operating system, creative storytelling tools, and a Human Design reading.</p>
   </section>
 
-  <!-- ITEMS — rendered by JS -->
-  <div id="store-root" class="items-wrap" style="display:none">
-    <!-- Story Loom section -->
-    <div class="sl-section" id="sl-section" style="display:none">
-      <div class="sl-hero" id="sl-hero"></div>
-      <div class="sl-secondary" id="sl-secondary" style="display:none"></div>
-    </div>
-    <!-- Creative tools section -->
-    <div class="ct-section" id="ct-section" style="display:none">
-      <div class="ct-section-head">
-        <span class="ct-eyebrow">Creative tools</span>
-        <h2>One-time tools, yours to keep.</h2>
-        <p>No account needed. Buy once and return whenever you want.</p>
+  <!-- PRODUCT SECTIONS -->
+  <div class="items-wrap">
+
+    <!-- ══ SECTION 1: STORY LOOM ══ -->
+    <section class="product-section">
+
+      <!-- Hero: Story Loom with Ursa -->
+      <div class="sl-hero-card">
+        <div class="product-layout">
+          <div class="product-copy">
+            <span class="product-eyebrow">Story Loom · Subscription</span>
+            <h2 class="product-h2">Your narrative operating system</h2>
+            <p class="product-lead">From "I know what I do, but I can't explain it" to a narrative that holds. Five phases — Wander, Excavate, Architect, Voice, Embody — guide you through excavating, building and embodying your story.</p>
+            <p class="product-body">Ursa, the AI companion woven into the work, holds your context and helps you draft without losing your voice. Ask what a story means. Find the golden thread. Write a message that sounds like you.</p>
+            <div class="product-action">
+              <span class="product-price" id="sl-hero-price"></span>
+              <div id="sl-hero-btn"></div>
+            </div>
+          </div>
+          <div class="product-shots">
+            <img src="/images/story-loom-excavate.webp" alt="Story Loom — Excavate phase, showing Values exercise with Find your values with Ursa button" class="product-shot" loading="lazy" />
+            <img src="/images/story-loom-ursa.png" alt="Ursa — Story Loom's AI companion, asking what's alive for you right now" class="product-shot" loading="lazy" />
+          </div>
+        </div>
       </div>
-      <div class="ct-playground-img">
-        <img src="/images/creative-playground.png" alt="The Creative Playground — a night sky of storytelling tools" width="860" height="430" loading="lazy" />
+
+      <!-- Secondary: Story Loom without Ursa -->
+      <div class="sl-plain-card">
+        <div class="product-layout">
+          <div class="product-copy">
+            <span class="product-eyebrow product-eyebrow--muted">Story Loom · Without Ursa</span>
+            <h3 class="product-h3">The path, on your own</h3>
+            <p class="product-body">The same five phases, without the AI layer. Work through the exercises at your own pace. Everything you build belongs to you.</p>
+            <div class="product-action">
+              <span class="product-price" id="sl-plain-price"></span>
+              <div id="sl-plain-btn"></div>
+            </div>
+          </div>
+          <div class="product-shots">
+            <img src="/images/story-loom-path.webp" alt="Story Loom — The Path page showing five phases: Wander, Excavate, Architect, Voice, Embody" class="product-shot" loading="lazy" />
+          </div>
+        </div>
       </div>
-      <div class="ct-grid" id="ct-grid"></div>
-    </div>
-  </div>
 
-  <noscript>
-    <div class="state-wrap"><div class="state-error"><p>The product list needs JavaScript to load. Write to
-      <a href="mailto:clea@mythograph.co">clea@mythograph.co</a> and I'll send you what's available.</p></div></div>
-    <style>#state-loading{display:none}</style>
-  </noscript>
+    </section>
 
-  <!-- LOADING SKELETON -->
-  <div id="state-loading" class="state-wrap">
-    <div class="skeleton-row">
-      <div class="skeleton"></div>
-      <div class="skeleton"></div>
-    </div>
-  </div>
+    <!-- ══ SECTION 2: THE CREATIVE PLAYGROUND ══ -->
+    <section class="product-section cp-section">
+      <div class="cp-intro">
+        <span class="product-eyebrow">The Creative Playground</span>
+        <h2 class="product-h2">Storytelling tools, yours to keep</h2>
+        <p class="product-lead">The Creative Playground is a night sky of storytelling tools. Each tool you buy lights up as a star in your sky — a small, focused creative session you can return to whenever you want. No subscription. When you buy a tool, it's yours.</p>
+      </div>
+      <div class="cp-screenshot">
+        <img src="/images/creative-playground.png" alt="The Creative Playground — a night sky with storytelling tools as constellations" width="860" loading="lazy" />
+      </div>
+      <p class="cp-tools-label">Available now</p>
+      <div class="cp-grid" id="ct-grid">
+        <!-- tools injected by JS -->
+      </div>
+    </section>
 
-  <!-- ERROR STATE (hidden until needed) -->
-  <div id="state-error" class="state-wrap" style="display:none">
+    <!-- ══ SECTION 3: JOURNEY NARRATIVE ══ -->
+    <section class="product-section">
+      <div class="product-layout">
+        <div class="product-copy">
+          <span class="product-eyebrow">Journey Narrative · One reading</span>
+          <h2 class="product-h2">The arc from wound to wisdom</h2>
+          <p class="product-lead">Human Design maps your energetic blueprint: your type, your strategy, the authority that keeps you from second-guessing yourself. Gene Keys takes the same 64 gates and traces the arc from shadow to gift — from the wound you carry to the wisdom it's been building in you.</p>
+          <p class="product-body">The Journey Narrative brings both together as a first-person reading of your life's design: the chapters you're in, the ones you've already walked through, and what it all points toward. Delivered to your inbox as a long-form reading, generated from your birth details.</p>
+          <div class="product-action">
+            <span class="product-price" id="jn-price"></span>
+            <div id="jn-btn"></div>
+          </div>
+        </div>
+        <div class="product-shots">
+          <img src="/images/journey-reading.png" alt="Journey Narrative reading — What matters most section" class="product-shot" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /items-wrap -->
+
+  <!-- ERROR STATE -->
+  <div class="state-error-wrap" id="state-error">
     <div class="state-error">
       <p>The shop couldn't load right now. Try refreshing, or write to
         <a href="mailto:clea@mythograph.co">clea@mythograph.co</a> and I'll point you to what you're looking for.</p>
     </div>
   </div>
 
-  <!-- BUYING HERE — always visible (Paddle website review) -->
-  <section class="paddle-note" id="paddle-note" aria-labelledby="buying-heading">
+  <!-- BUYING HERE (required for Paddle merchant review) -->
+  <section class="paddle-note" aria-labelledby="buying-heading">
     <h2 id="buying-heading" class="buying-h2">Buying here</h2>
     <p>This store is run by <strong>Mythograph</strong>, the business of Cléa Hernández.
     Orders are processed by <a href="https://paddle.com" target="_blank" rel="noopener">Paddle.com</a>,
@@ -441,7 +542,6 @@
         <a href="about.html">About</a>
         <a href="work-with-me.html">Work With Me</a>
       </div>
-      <div class="footer-business">© 2026 Mythograph, the business of Cléa Hernández. All rights reserved.</div>
       <div class="footer-legal">
         <a href="/terms.html" target="_blank" rel="noopener">Terms</a>
         <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a>
@@ -450,7 +550,7 @@
     </div>
   </footer>
 
-  <!-- PADDLE JS (for Paddle-based checkouts) -->
+  <!-- PADDLE JS -->
   <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 
   <script>
@@ -463,13 +563,7 @@
       hamburger.setAttribute('aria-expanded', String(open));
     });
 
-    /* Paddle
-       Paddle Billing opens checkout with Paddle.Initialize and a client-side
-       token. The token (public by design) and whether to use the sandbox come
-       from Story Loom's /api/store, set in Vercel as PADDLE_CLIENT_TOKEN and
-       PADDLE_ENV, so switching the shop to live needs no change here
-       (Log Book, 2 Dec 2026, plans slice 5). Without a token, Paddle items
-       show "Coming soon" rather than a button that can't open. */
+    /* ── Paddle ── */
     let paddleReady = false;
     function startPaddle(p) {
       if (paddleReady || !p || !p.token || typeof Paddle === 'undefined') return paddleReady;
@@ -484,7 +578,7 @@
       return `<button class="item-btn ${cls}" data-price-id="${esc(priceId)}">${esc(label)}</button>`;
     }
 
-    /* ── Store fetch & render ── */
+    /* ── Store fetch ── */
     const API = 'https://app.mythograph.co/api/store';
 
     async function loadStore() {
@@ -494,85 +588,68 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         data = await res.json();
       } catch {
-        document.getElementById('state-loading').style.display = 'none';
         document.getElementById('state-error').style.display = '';
         return;
       }
 
-      /* Update hero copy if the store has its own words */
-      if (data.heading) document.getElementById('page-heading').textContent = data.heading;
-      if (data.intro)   document.getElementById('page-intro').textContent   = data.intro;
-
-      /* Hide loading skeleton */
-      document.getElementById('state-loading').style.display = 'none';
-
-      if (!data.items || data.items.length === 0) {
-        /* Nothing published yet — show a gentle placeholder */
-        document.getElementById('store-root').style.display = '';
-        document.getElementById('items-grid').innerHTML =
-          '<p class="state-empty" style="color:var(--ink-muted);font-size:1rem">' +
-          'Nothing is listed here yet — check back soon.</p>';
-        return;
-      }
-
-      /* Split items by family */
       const canPay = startPaddle(data.paddle);
-      const SL_KEYS = ['everything', 'story-loom'];
-      const slItems = (data.items || []).filter(i => SL_KEYS.includes(i.product_key));
-      const ctItems = (data.items || []).filter(i => !SL_KEYS.includes(i.product_key));
+      const items = data.items || [];
 
-      function makeBtn(item, heroMode) {
+      const SL_KEYS      = ['everything', 'story-loom'];
+      const JOURNEY_KEYS = ['journey'];
+      const slItems = items.filter(i => SL_KEYS.includes(i.product_key));
+      const jnItems = items.filter(i => JOURNEY_KEYS.includes(i.product_key));
+      const ctItems = items.filter(i => !SL_KEYS.includes(i.product_key) && !JOURNEY_KEYS.includes(i.product_key));
+
+      function makeBtn(item, style) {
+        if (!item) return '';
+        const heroMode = style === 'hero';
         if (item.checkout && item.checkout.kind === 'link') {
-          return `<a class="item-btn ${heroMode ? 'item-btn--white' : 'item-btn--terra'}" href="${esc(item.checkout.url)}" target="_blank" rel="noopener">${esc(item.button || 'Buy')}</a>`;
-        } else if (item.checkout && item.checkout.kind === 'paddle' && canPay) {
-          const primary = paddleButton(item.checkout.priceId, item.button || 'Buy', heroMode ? 'item-btn--white' : 'item-btn--indigo');
-          const yearly = (item.yearly && item.yearly.kind === 'paddle')
-            ? ' ' + paddleButton(item.yearly.priceId, 'Pay yearly', heroMode ? 'item-btn--quiet-white' : 'item-btn--quiet')
-            : '';
-          return primary + yearly;
+          const cls = heroMode ? 'item-btn--white' : 'item-btn--terra';
+          return `<a class="item-btn ${cls}" href="${esc(item.checkout.url)}" target="_blank" rel="noopener">${esc(item.button || 'Buy')}</a>`;
+        }
+        if (item.checkout && item.checkout.kind === 'paddle' && canPay) {
+          const cls  = heroMode ? 'item-btn--white'       : 'item-btn--indigo';
+          const qcls = heroMode ? 'item-btn--quiet-white' : 'item-btn--quiet';
+          let html = paddleButton(item.checkout.priceId, item.button || 'Buy', `item-btn ${cls}`);
+          if (item.yearly && item.yearly.kind === 'paddle') {
+            html += ' ' + paddleButton(item.yearly.priceId, 'Pay yearly', `item-btn ${qcls}`);
+          }
+          return html;
         }
         return `<span class="item-coming-soon">Coming soon</span>`;
       }
 
-      function itemInner(item, heroMode) {
-        const topHtml = `<span class="item-title">${esc(item.title)}</span>${item.price ? `<span class="item-price">${esc(item.price)}</span>` : ''}`;
-        const bodyHtml = (item.blurb ? `<p class="item-blurb">${esc(item.blurb)}</p>` : '') +
-                         (item.body  ? `<p class="item-body">${esc(item.body)}</p>`   : '');
-        return `<div class="item-top">${topHtml}</div>${bodyHtml}${makeBtn(item, heroMode)}`;
+      function inject(item, priceId, btnId, style) {
+        if (!item) return;
+        const p = document.getElementById(priceId);
+        const b = document.getElementById(btnId);
+        if (p && item.price) p.textContent = item.price;
+        if (b) b.innerHTML = makeBtn(item, style);
       }
 
-      /* Render Story Loom section */
-      const heroItem = slItems.find(i => i.product_key === 'everything') || slItems[0];
-      const secondaryItem = slItems.find(i => i.product_key === 'story-loom');
-      if (heroItem) {
-        document.getElementById('sl-hero').innerHTML = itemInner(heroItem, true);
-        document.getElementById('sl-section').style.display = '';
-      }
-      if (secondaryItem) {
-        document.getElementById('sl-secondary').innerHTML = itemInner(secondaryItem, false);
-        document.getElementById('sl-secondary').style.display = '';
-      }
+      inject(slItems.find(i => i.product_key === 'everything'),  'sl-hero-price', 'sl-hero-btn',  'hero');
+      inject(slItems.find(i => i.product_key === 'story-loom'),  'sl-plain-price','sl-plain-btn', 'plain');
+      inject(jnItems[0],                                          'jn-price',      'jn-btn',       'default');
 
-      /* Render Creative Tools section */
-      if (ctItems.length) {
-        const ctGrid = document.getElementById('ct-grid');
-        ctItems.forEach(item => {
-          const card = document.createElement('div');
-          card.className = 'item-card';
-          card.innerHTML = itemInner(item, false);
-          ctGrid.appendChild(card);
-        });
-        document.getElementById('ct-section').style.display = '';
-      }
+      /* Creative tools cards */
+      const grid = document.getElementById('ct-grid');
+      ctItems.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        const price = item.price ? `<span class="item-price">${esc(item.price)}</span>` : '';
+        const blurb = item.blurb ? `<p class="item-blurb">${esc(item.blurb)}</p>` : '';
+        const body  = item.body  ? `<p class="item-body">${esc(item.body)}</p>`   : '';
+        card.innerHTML = `<div class="item-top"><span class="item-title">${esc(item.title)}</span>${price}</div>${blurb}${body}${makeBtn(item, 'cp')}`;
+        grid.appendChild(card);
+      });
 
-      /* Open Paddle's checkout */
-      document.getElementById('store-root').querySelectorAll('[data-price-id]').forEach(btn => {
+      /* Bind Paddle buttons */
+      document.querySelectorAll('[data-price-id]').forEach(btn => {
         btn.addEventListener('click', () => {
           Paddle.Checkout.open({ items: [{ priceId: btn.dataset.priceId, quantity: 1 }] });
         });
       });
-
-      document.getElementById('store-root').style.display = '';
     }
 
     function esc(str) {
