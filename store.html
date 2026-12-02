@@ -96,22 +96,88 @@
       line-height: 1.65;
     }
 
-    /* ─── GRID ─── */
+    /* ─── SECTIONS ─── */
     .items-wrap {
       max-width: var(--max);
       margin: 0 auto;
       padding: 0 24px 96px;
     }
-    .items-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 28px;
+
+    /* Story Loom featured section */
+    .sl-section {
+      margin-bottom: 72px;
     }
-    @media (max-width: 520px) {
-      .items-grid { grid-template-columns: 1fr; }
+    .sl-hero {
+      background: var(--ink);
+      border-radius: 20px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .sl-hero .item-title { color: #fff; font-size: 1.5rem; }
+    .sl-hero .item-price { color: rgba(255,255,255,.7); font-size: 1rem; }
+    .sl-hero .item-blurb { color: rgba(255,255,255,.65); }
+    .sl-hero .item-body  { color: rgba(255,255,255,.85); }
+    .sl-secondary {
+      background: var(--mist);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    /* ─── ITEM CARD ─── */
+    /* Creative tools section */
+    .ct-section { }
+    .ct-section-head {
+      margin-bottom: 24px;
+    }
+    .ct-eyebrow {
+      display: inline-block;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .ct-section-head h2 {
+      font-family: var(--display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .ct-section-head p {
+      font-size: .95rem;
+      color: var(--ink-muted);
+      max-width: 520px;
+    }
+    .ct-playground-img {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.12);
+    }
+    .ct-playground-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+    }
+    .ct-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 520px) {
+      .ct-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── ITEM CARD (shared) ─── */
     .item-card {
       background: var(--mist);
       border-radius: 16px;
@@ -135,9 +201,9 @@
       color: var(--ink);
     }
     .item-price {
-      font-size: 1.1rem;
+      font-size: 1rem;
       font-weight: 600;
-      color: var(--ink);
+      color: var(--ink-muted);
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -170,8 +236,12 @@
     .item-btn--terra:hover { background: #a84d33; }
     .item-btn--indigo { background: var(--indigo); color: #fff; }
     .item-btn--indigo:hover { background: #2f4080; }
+    .item-btn--white  { background: #fff; color: var(--ink); }
+    .item-btn--white:hover { background: rgba(255,255,255,.85); }
     .item-btn--quiet  { background: transparent; color: var(--indigo); border: 1px solid var(--indigo); }
     .item-btn--quiet:hover { background: var(--indigo); color: #fff; }
+    .item-btn--quiet-white { background: transparent; color: rgba(255,255,255,.8); border: 1px solid rgba(255,255,255,.4); }
+    .item-btn--quiet-white:hover { background: rgba(255,255,255,.15); color: #fff; }
 
     /* ─── STATES ─── */
     .state-wrap {
@@ -303,7 +373,23 @@
 
   <!-- ITEMS — rendered by JS -->
   <div id="store-root" class="items-wrap" style="display:none">
-    <div class="items-grid" id="items-grid"></div>
+    <!-- Story Loom section -->
+    <div class="sl-section" id="sl-section" style="display:none">
+      <div class="sl-hero" id="sl-hero"></div>
+      <div class="sl-secondary" id="sl-secondary" style="display:none"></div>
+    </div>
+    <!-- Creative tools section -->
+    <div class="ct-section" id="ct-section" style="display:none">
+      <div class="ct-section-head">
+        <span class="ct-eyebrow">Creative tools</span>
+        <h2>One-time tools, yours to keep.</h2>
+        <p>No account needed. Buy once and return whenever you want.</p>
+      </div>
+      <div class="ct-playground-img">
+        <img src="/images/creative-playground.png" alt="The Creative Playground — a night sky of storytelling tools" width="860" height="430" loading="lazy" />
+      </div>
+      <div class="ct-grid" id="ct-grid"></div>
+    </div>
   </div>
 
   <noscript>
@@ -339,7 +425,7 @@
     <a href="mailto:clea@mythograph.co">clea@mythograph.co</a>.</p>
     <p>
       <a href="/terms.html" target="_blank" rel="noopener">Terms of service</a> ·
-      <a href="https://app.mythograph.co/refunds" target="_blank" rel="noopener">Refund policy</a> ·
+      <a href="/terms.html" target="_blank" rel="noopener">Refund policy</a> ·
       <a href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a>
     </p>
   </section>
@@ -359,7 +445,7 @@
       <div class="footer-legal">
         <a href="/terms.html" target="_blank" rel="noopener">Terms</a>
         <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a>
-        <a href="https://app.mythograph.co/refunds" target="_blank" rel="noopener">Refunds</a>
+        <a href="/terms.html" target="_blank" rel="noopener">Refunds</a>
       </div>
     </div>
   </footer>
@@ -429,41 +515,58 @@
         return;
       }
 
-      /* Render items */
-      const grid = document.getElementById('items-grid');
-      grid.innerHTML = '';
-      data.items.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'item-card';
+      /* Split items by family */
+      const canPay = startPaddle(data.paddle);
+      const SL_KEYS = ['everything', 'story-loom'];
+      const slItems = (data.items || []).filter(i => SL_KEYS.includes(i.product_key));
+      const ctItems = (data.items || []).filter(i => !SL_KEYS.includes(i.product_key));
 
-        let topHtml = `<span class="item-title">${esc(item.title)}</span>`;
-        if (item.price) topHtml += `<span class="item-price">${esc(item.price)}</span>`;
-
-        let bodyHtml = '';
-        if (item.blurb) bodyHtml += `<p class="item-blurb">${esc(item.blurb)}</p>`;
-        if (item.body)  bodyHtml += `<p class="item-body">${esc(item.body)}</p>`;
-
-        let btnHtml = '';
-        const canPay = startPaddle(data.paddle);
+      function makeBtn(item, heroMode) {
         if (item.checkout && item.checkout.kind === 'link') {
-          btnHtml = `<a class="item-btn item-btn--terra" href="${esc(item.checkout.url)}" target="_blank" rel="noopener">${esc(item.button || 'Buy')}</a>`;
+          return `<a class="item-btn ${heroMode ? 'item-btn--white' : 'item-btn--terra'}" href="${esc(item.checkout.url)}" target="_blank" rel="noopener">${esc(item.button || 'Buy')}</a>`;
         } else if (item.checkout && item.checkout.kind === 'paddle' && canPay) {
-          btnHtml = paddleButton(item.checkout.priceId, item.button || 'Buy', 'item-btn--indigo');
-          // A monthly plan also sells by the year (Log Book, 2 Dec 2026).
-          if (item.yearly && item.yearly.kind === 'paddle') {
-            btnHtml += ' ' + paddleButton(item.yearly.priceId, 'Pay yearly', 'item-btn--quiet');
-          }
-        } else {
-          // Not buyable here yet
-          btnHtml = `<span class="item-coming-soon">Coming soon</span>`;
+          const primary = paddleButton(item.checkout.priceId, item.button || 'Buy', heroMode ? 'item-btn--white' : 'item-btn--indigo');
+          const yearly = (item.yearly && item.yearly.kind === 'paddle')
+            ? ' ' + paddleButton(item.yearly.priceId, 'Pay yearly', heroMode ? 'item-btn--quiet-white' : 'item-btn--quiet')
+            : '';
+          return primary + yearly;
         }
+        return `<span class="item-coming-soon">Coming soon</span>`;
+      }
 
-        card.innerHTML = `<div class="item-top">${topHtml}</div>${bodyHtml}${btnHtml}`;
-        grid.appendChild(card);
-      });
+      function itemInner(item, heroMode) {
+        const topHtml = `<span class="item-title">${esc(item.title)}</span>${item.price ? `<span class="item-price">${esc(item.price)}</span>` : ''}`;
+        const bodyHtml = (item.blurb ? `<p class="item-blurb">${esc(item.blurb)}</p>` : '') +
+                         (item.body  ? `<p class="item-body">${esc(item.body)}</p>`   : '');
+        return `<div class="item-top">${topHtml}</div>${bodyHtml}${makeBtn(item, heroMode)}`;
+      }
 
-      /* Open Paddle's checkout for the price on the button */
-      grid.querySelectorAll('[data-price-id]').forEach(btn => {
+      /* Render Story Loom section */
+      const heroItem = slItems.find(i => i.product_key === 'everything') || slItems[0];
+      const secondaryItem = slItems.find(i => i.product_key === 'story-loom');
+      if (heroItem) {
+        document.getElementById('sl-hero').innerHTML = itemInner(heroItem, true);
+        document.getElementById('sl-section').style.display = '';
+      }
+      if (secondaryItem) {
+        document.getElementById('sl-secondary').innerHTML = itemInner(secondaryItem, false);
+        document.getElementById('sl-secondary').style.display = '';
+      }
+
+      /* Render Creative Tools section */
+      if (ctItems.length) {
+        const ctGrid = document.getElementById('ct-grid');
+        ctItems.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          card.innerHTML = itemInner(item, false);
+          ctGrid.appendChild(card);
+        });
+        document.getElementById('ct-section').style.display = '';
+      }
+
+      /* Open Paddle's checkout */
+      document.getElementById('store-root').querySelectorAll('[data-price-id]').forEach(btn => {
         btn.addEventListener('click', () => {
           Paddle.Checkout.open({ items: [{ priceId: btn.dataset.priceId, quantity: 1 }] });
         });
