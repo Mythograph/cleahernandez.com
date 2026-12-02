@@ -595,11 +595,11 @@
       const canPay = startPaddle(data.paddle);
       const items = data.items || [];
 
-      const SL_KEYS      = ['everything', 'story-loom'];
-      const JOURNEY_KEYS = ['journey'];
-      const slItems = items.filter(i => SL_KEYS.includes(i.product_key));
-      const jnItems = items.filter(i => JOURNEY_KEYS.includes(i.product_key));
-      const ctItems = items.filter(i => !SL_KEYS.includes(i.product_key) && !JOURNEY_KEYS.includes(i.product_key));
+      const SL_KEYS      = ['story-loom-everything', 'story-loom'];
+      const JOURNEY_KEYS = ['journey-narrative'];
+      const slItems = items.filter(i => SL_KEYS.includes(i.slug));
+      const jnItems = items.filter(i => JOURNEY_KEYS.includes(i.slug));
+      const ctItems = items.filter(i => !SL_KEYS.includes(i.slug) && !JOURNEY_KEYS.includes(i.slug));
 
       function makeBtn(item, style) {
         if (!item) return '';
@@ -628,8 +628,8 @@
         if (b) b.innerHTML = makeBtn(item, style);
       }
 
-      inject(slItems.find(i => i.product_key === 'everything'),  'sl-hero-price', 'sl-hero-btn',  'hero');
-      inject(slItems.find(i => i.product_key === 'story-loom'),  'sl-plain-price','sl-plain-btn', 'plain');
+      inject(slItems.find(i => i.slug === 'story-loom-everything'),  'sl-hero-price', 'sl-hero-btn',  'hero');
+      inject(slItems.find(i => i.slug === 'story-loom'),  'sl-plain-price','sl-plain-btn', 'plain');
       inject(jnItems[0],                                          'jn-price',      'jn-btn',       'default');
 
       /* Creative tools cards */
