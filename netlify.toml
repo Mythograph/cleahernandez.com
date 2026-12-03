@@ -30,3 +30,28 @@
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# The store and the Story Loom sales page live in the app (3 Dec 2026).
+[[redirects]]
+  from = "/store"
+  to = "https://app.mythograph.co/store"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/store.html"
+  to = "https://app.mythograph.co/store"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/story-loom"
+  to = "https://app.mythograph.co/story-loom"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/story-loom.html"
+  to = "https://app.mythograph.co/story-loom"
+  status = 301
+  force = true
