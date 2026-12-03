@@ -145,6 +145,14 @@
     .footer-legal { display: flex; flex-wrap: wrap; gap: 16px; font-size: .8rem; color: var(--ink-muted); margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(0,0,0,.07); width: 100%; }
     .footer-legal a { text-decoration: none; }
     .footer-legal a:hover { color: var(--ink); }
+
+    /* ─── SCREEN FRAMES ─── */
+    .screen { position: relative; background: #fff; border: 1px solid rgba(26,20,16,.12); border-radius: 12px; padding-top: 28px; overflow: hidden;
+      box-shadow: 0 1px 2px rgba(26,20,16,.06), 0 18px 48px -12px rgba(26,20,16,.32); }
+    .screen::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 28px; background: #EDE6DC; border-bottom: 1px solid rgba(26,20,16,.08); }
+    .screen::after { content: ''; position: absolute; top: 10px; left: 13px; width: 8px; height: 8px; border-radius: 50%;
+      background: #D98C7A; box-shadow: 13px 0 0 #D9B56A, 26px 0 0 #9DB89F; }
+    .screen > img { display: block; width: 100%; height: auto; border-radius: 0 !important; box-shadow: none !important; max-width: none !important; margin: 0 !important; }
   </style>
 </head>
 <body>
@@ -196,7 +204,7 @@
           <p class="product-lead">What you make stays in one place: your values, your golden thread, the story of how you got here, and the words for what you offer.</p>
           <p class="product-lead"><a class="product-link" href="story-loom.html">See everything Story Loom does</a></p>
         </div>
-        <img class="product-shot" src="/images/story-loom-path.webp" alt="Story Loom's path page: five arched doors named Wander, Excavate, Architect, Voice and Embody" loading="lazy" />
+        <div class="screen product-shot"><img src="/images/story-loom-path.webp" alt="Story Loom's path page: five arched doors named Wander, Excavate, Architect, Voice and Embody" loading="lazy" /></div>
       </div>
 
       <div class="card-grid">
@@ -210,7 +218,7 @@
           <span class="item-title">Story Loom with Ursa</span>
           <span class="item-price" data-price="story-loom-everything"></span>
           <p class="item-blurb">Everything in Story Loom, plus Ursa, an AI companion inside the app. Ursa helps you find your next step, think something through, or draft a message with you.</p>
-          <img src="/images/story-loom-ursa.png" alt="Ursa's panel asking: What's alive for you right now?" loading="lazy" />
+          <div class="screen"><img src="/images/story-loom-ursa.png" alt="Ursa's panel asking: What's alive for you right now?" loading="lazy" /></div>
           <div class="item-actions" data-buy="story-loom-everything"></div>
         </div>
       </div>
@@ -224,7 +232,7 @@
           <h2 class="product-h2">Small tools for playing with your own story.</h2>
           <p class="product-lead">Each tool you buy becomes a star in your own night sky. Open the Playground whenever you like and your tools are there, lit up. Buy a tool once and it's yours to keep.</p>
         </div>
-        <img class="product-shot" src="/images/creative-playground.png" alt="The Creative Playground: a night sky where each tool is a constellation" loading="lazy" />
+        <div class="screen product-shot"><img src="/images/creative-playground.png" alt="The Creative Playground: a night sky where each tool is a constellation" loading="lazy" /></div>
       </div>
       <div class="card-grid" id="tools-grid"></div>
     </section>
@@ -243,7 +251,7 @@
             <a class="product-link" href="https://journey.mythograph.co/chart">Or start with your free chart</a>
           </div>
         </div>
-        <img class="product-shot" src="/images/journey-reading.png" alt="A Journey Narrative reading open to its first part, What matters most" loading="lazy" />
+        <div class="screen product-shot"><img src="/images/journey-reading.png" alt="A Journey Narrative reading open to its first part, What matters most" loading="lazy" /></div>
       </div>
     </section>
 

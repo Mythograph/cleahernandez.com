@@ -165,6 +165,14 @@
     .footer-legal { display: flex; flex-wrap: wrap; gap: 16px; font-size: .8rem; color: var(--ink-muted); margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(0,0,0,.07); width: 100%; }
     .footer-legal a { text-decoration: none; }
     .footer-legal a:hover { color: var(--ink); }
+
+    /* ─── SCREEN FRAMES ─── */
+    .screen { position: relative; background: #fff; border: 1px solid rgba(26,20,16,.12); border-radius: 12px; padding-top: 28px; overflow: hidden;
+      box-shadow: 0 1px 2px rgba(26,20,16,.06), 0 18px 48px -12px rgba(26,20,16,.32); }
+    .screen::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 28px; background: #EDE6DC; border-bottom: 1px solid rgba(26,20,16,.08); }
+    .screen::after { content: ''; position: absolute; top: 10px; left: 13px; width: 8px; height: 8px; border-radius: 50%;
+      background: #D98C7A; box-shadow: 13px 0 0 #D9B56A, 26px 0 0 #9DB89F; }
+    .screen > img { display: block; width: 100%; height: auto; border-radius: 0 !important; box-shadow: none !important; max-width: none !important; margin: 0 !important; }
   </style>
 </head>
 <body>
@@ -203,7 +211,7 @@
         <a class="item-btn item-btn--terra" href="#plans">Choose a plan</a>
         <a class="item-btn item-btn--quiet" href="#doors">See how it works</a>
       </div>
-      <img class="hero-shot" src="/images/story-loom-path.webp" alt="Story Loom's path: five arched doors named Wander, Excavate, Architect, Voice and Embody" />
+      <div class="screen hero-shot"><img src="/images/story-loom-path.webp" alt="Story Loom's path: five arched doors named Wander, Excavate, Architect, Voice and Embody" /></div>
     </section>
 
     <section class="block">
@@ -244,8 +252,8 @@
         </li>
       </ol>
       <div class="door-shots">
-        <img src="/images/story-loom-wander.webp" alt="The Wander door: Play, How others experience you, Inspiration and Your golden thread" loading="lazy" />
-        <img src="/images/story-loom-excavate.webp" alt="The Values step in Excavate, with a value and its meaning written out" loading="lazy" />
+        <div class="screen"><img src="/images/story-loom-wander.webp" alt="The Wander door: Play, How others experience you, Inspiration and Your golden thread" loading="lazy" /></div>
+        <div class="screen"><img src="/images/story-loom-excavate.webp" alt="The Values step in Excavate, with a value and its meaning written out" loading="lazy" /></div>
       </div>
     </section>
 
@@ -287,7 +295,7 @@
           <h2>Work with the support of an AI narrative coach, or on your own.</h2>
           <p>You choose. On the plan with AI, Ursa, the narrative coach built into Story Loom, works beside you at every step. Everything Ursa offers is yours to take, change or leave. Every step also has a version you write yourself, so the whole path works without AI.</p>
         </div>
-        <img class="shot" src="/images/story-loom-ursa.png" alt="Ursa's panel asking: What's alive for you right now?" loading="lazy" />
+        <div class="screen shot"><img src="/images/story-loom-ursa.png" alt="Ursa's panel asking: What's alive for you right now?" loading="lazy" /></div>
       </div>
 
       <h3 style="margin-top:44px;font-size:1.4rem">Where Ursa comes from</h3>
