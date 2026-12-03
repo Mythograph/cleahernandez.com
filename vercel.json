@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/story-loom.html", "destination": "https://app.mythograph.co/story-loom", "permanent": true },
+    { "source": "/story-loom", "destination": "https://app.mythograph.co/story-loom", "permanent": true }
+  ]
+}

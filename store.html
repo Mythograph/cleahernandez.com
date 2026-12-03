@@ -202,7 +202,7 @@
           <h2 class="product-h2">Find the story under your work, and learn to tell it.</h2>
           <p class="product-lead">A guided path in five steps: Wander, Excavate, Architect, Voice and Embody. You move through short exercises at your own pace.</p>
           <p class="product-lead">What you make stays in one place: your values, your golden thread, the story of how you got here, and the words for what you offer.</p>
-          <p class="product-lead"><a class="product-link" href="story-loom.html">See everything Story Loom does</a></p>
+          <p class="product-lead"><a class="product-link" href="https://app.mythograph.co/story-loom">See everything Story Loom does</a></p>
         </div>
         <div class="screen product-shot"><img src="/images/story-loom-path.webp" alt="Story Loom's path page: five arched doors named Wander, Excavate, Architect, Voice and Embody" loading="lazy" /></div>
       </div>
@@ -257,20 +257,13 @@
 
   </div>
 
-  <!-- BUYING HERE (required for Paddle merchant review) -->
+  <!-- BUYING -->
   <section class="paddle-note" aria-labelledby="buying-heading">
-    <h2 id="buying-heading" class="buying-h2">Buying here</h2>
-    <p>This store is run by <strong>Mythograph</strong>, the business of Cléa Hernández.
-    Orders are processed by <a href="https://paddle.com" target="_blank" rel="noopener">Paddle.com</a>,
-    our Merchant of Record, who handles payment, sales tax and receipts. Prices are shown with each product;
-    tax is added at checkout where it applies.</p>
-    <p><strong>Refunds:</strong> a full refund within 14 days of buying, for any reason. Reply to your receipt or write to
-    <a href="mailto:clea@mythograph.co">clea@mythograph.co</a>.</p>
-    <p>
-      <a href="/terms.html" target="_blank" rel="noopener">Terms of service</a> ·
-      <a href="/terms.html" target="_blank" rel="noopener">Refund policy</a> ·
-      <a href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a>
-    </p>
+    <h2 id="buying-heading" class="buying-h2">Buying</h2>
+    <p>Story Loom and the Creative Playground are sold in the Story Loom app, at
+    <a href="https://app.mythograph.co/story-loom">app.mythograph.co</a>, where you'll find the prices, terms and refund policy.
+    The Journey Narrative is sold at <a href="https://journey.mythograph.co">journey.mythograph.co</a>.</p>
+    <p>Questions: <a href="mailto:clea@mythograph.co">clea@mythograph.co</a>.</p>
   </section>
 
   <!-- FOOTER -->
@@ -292,8 +285,6 @@
     </div>
   </footer>
 
-  <!-- PADDLE JS -->
-  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 
   <script>
     /* ── Hamburger ── */
@@ -304,21 +295,6 @@
       hamburger.classList.toggle('open', open);
       hamburger.setAttribute('aria-expanded', String(open));
     });
-
-    /* ── Paddle ── */
-    let paddleReady = false;
-    function startPaddle(p) {
-      if (paddleReady || !p || !p.token || typeof Paddle === 'undefined') return paddleReady;
-      try {
-        if (p.sandbox) Paddle.Environment.set('sandbox');
-        Paddle.Initialize({ token: p.token });
-        paddleReady = true;
-      } catch { paddleReady = false; }
-      return paddleReady;
-    }
-    function paddleButton(priceId, label, cls) {
-      return `<button class="item-btn ${cls}" data-price-id="${esc(priceId)}">${esc(label)}</button>`;
-    }
 
     /* ── Store fetch ── */
     const API = 'https://app.mythograph.co/api/store';
@@ -333,20 +309,17 @@
         document.getElementById('state-error').style.display = 'block';
         return;
       }
-      const canPay = startPaddle(data.paddle);
       const items = data.items || [];
       const PLACED = ['story-loom', 'story-loom-everything', 'journey-narrative'];
 
+      // Story Loom and the Playground are sold in the app (3 Dec 2026); the Journey keeps its own checkout link.
+      const APP = 'https://app.mythograph.co';
       function buttons(item, cls) {
         if (/coming soon/i.test(item.button || '')) return '<span class="item-coming-soon">Coming soon</span>';
         const c = item.checkout || {};
-        if (c.kind === 'link') return `<a class="item-btn ${cls}" href="${esc(c.url)}">${esc(item.button || 'Buy')}</a>`;
-        if (c.kind === 'paddle' && canPay) {
-          let html = paddleButton(c.priceId, item.button || 'Buy', cls);
-          if (item.yearly && item.yearly.kind === 'paddle') html += paddleButton(item.yearly.priceId, 'Pay yearly', 'item-btn--quiet');
-          return html;
-        }
-        return '<span class="item-coming-soon">Coming soon</span>';
+        if (item.slug === 'journey-narrative' && c.kind === 'link') return `<a class="item-btn ${cls}" href="${esc(c.url)}">${esc(item.button || 'Buy')}</a>`;
+        const href = item.slug && item.slug.startsWith('story-loom') ? APP + '/story-loom#plans' : APP + '/offerings';
+        return `<a class="item-btn ${cls}" href="${href}">${esc(item.button || 'See it')}</a>`;
       }
 
       items.filter(i => PLACED.includes(i.slug)).forEach(item => {
@@ -366,11 +339,6 @@
         grid.appendChild(card);
       });
 
-      document.querySelectorAll('[data-price-id]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          Paddle.Checkout.open({ items: [{ priceId: btn.dataset.priceId, quantity: 1 }] });
-        });
-      });
     }
 
     function esc(str) {
