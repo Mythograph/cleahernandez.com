@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Made with Story Loom · Cléa Hernández</title>
+  <title>From the Loom · Cléa Hernández</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,600;1,9..144,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet" />
-  <link rel="canonical" href="https://cleahernandez.com/founders.html" />
-  <meta name="description" content="The first founders to build their brand in Story Loom, and what they made: their sentence, their promise, their colours and what changed." />
+  <link rel="canonical" href="https://cleahernandez.com/from-the-loom" />
+  <meta name="description" content="Stories made with the Story Loom app: each person's sentence, promise, colours and what changed, shared by them." />
 
   <style>
     /* ─── TOKENS ─── */
@@ -144,9 +144,9 @@
 
   <!-- HERO -->
   <section class="hero">
-    <span class="eyebrow">Story Loom founders</span>
-    <h1 class="hero-h1">Made with Story Loom</h1>
-    <p class="hero-lead">These are the first people to build their brand in Story Loom. Each card is their own work, and they chose what goes on it: the sentence that says what they do, the promise they make, the colours they live in, and what changed for them.</p>
+    <span class="eyebrow">From the Loom</span>
+    <h1 class="hero-h1">Stories made with Story Loom</h1>
+    <p class="hero-lead">Here are some stories made with the Story Loom app. Each card is someone's own work, and they chose what goes on it: the sentence that says what they do, the promise they make, their colours, and what changed for them.</p>
     <p class="hero-lead">Follow a card to meet them. Every one of them is someone you could work with.</p>
   </section>
 
@@ -154,10 +154,10 @@
     <!-- Cards come live from Story Loom (Share my story, Log Book 17 Dec 2026): only cards their makers shared
          for Cléa to feature and that she put in the showcase (Settings → Snapshots in the app). A card taken
          back leaves this page within a minute. Nothing to edit here: choose what shows in Snapshots. -->
-    <div class="cards-grid" id="founders" aria-live="polite"></div>
-    <div class="cards-empty" id="founders-empty" hidden>
-      <p><strong>The founders are still weaving.</strong></p>
-      <p>Their cards appear here as each one finishes their Brand Book and says yes to sharing it.</p>
+    <div class="cards-grid" id="stories" aria-live="polite"></div>
+    <div class="cards-empty" id="stories-empty" hidden>
+      <p><strong>The first stories are still on the loom.</strong></p>
+      <p>Each one appears here once its maker finishes their Brand Book and says yes to sharing it.</p>
     </div>
   </div>
 
@@ -181,7 +181,7 @@
         <a href="resources.html">Resources</a>
         <a href="https://app.mythograph.co/store">Store</a>
         <a href="about.html">About</a>
-        <a href="founders.html">Made with Story Loom</a>
+        <a href="/from-the-loom">From the Loom</a>
         <a href="work-with-me.html">Work With Me</a>
       </div>
       <div class="footer-business">© 2026 Mythograph, the business of Cléa Hernández. All rights reserved.</div>
@@ -194,12 +194,12 @@
   </footer>
 
   <script>
-    // Founders' cards, live from Story Loom. The app draws each card (made-embed.js), so the cards here
+    // The cards, live from Story Loom's showcase. The app draws each card (made-embed.js), so the cards here
     // always match the app's showcase and the Story Loom page.
     (function () {
       var APP = 'https://app.mythograph.co';
-      var grid = document.getElementById('founders');
-      var empty = document.getElementById('founders-empty');
+      var grid = document.getElementById('stories');
+      var empty = document.getElementById('stories-empty');
       fetch(APP + '/api/made?for=showcase')
         .then(function (r) { return r.ok ? r.json() : { cards: [] }; })
         .catch(function () { return { cards: [] }; })
